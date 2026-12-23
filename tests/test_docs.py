@@ -138,15 +138,7 @@ def test_open_base_positioning_and_readme_parity() -> None:
     assert "status: historical" in superseded
     assert "0005-open-base-benchmark-first.md" in superseded
 
-    # AGENTS.md and CLAUDE.md carry the same instructions; only the canonical path differs.
-    def normalize(text: str) -> str:
-        for marker in (
-            "canonical: AGENTS.md",
-            "canonical: CLAUDE.md",
-            "qmd://saracura/AGENTS.md",
-            "qmd://saracura/CLAUDE.md",
-        ):
-            text = text.replace(marker, "")
-        return text
-
-    assert normalize(agents) == normalize(claude)
+    # AGENTS.md is the single source of the instructions; CLAUDE.md only imports it.
+    assert agents.strip()
+    assert "\n@AGENTS.md\n" in claude
+    assert len(claude) < 1500
